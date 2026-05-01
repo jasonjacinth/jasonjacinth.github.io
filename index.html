@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jason Jacinth - Portfolio (Under Construction)" />
+  <title>Jason Jacinth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=NTR&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #0a192f;
+      --dark-navy: #020c1b;
+      --slate: #8892b0;
+      --light-slate: #a8b2d1;
+      --lightest-slate: #ccd6f6;
+      --accent: #64ffda;
+      --accent-tint: rgba(100, 255, 218, 0.1);
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      background-color: var(--navy);
+      color: var(--lightest-slate);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      padding: 24px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease-out 0.3s forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    canvas {
+      cursor: crosshair;
+      touch-action: none;
+      border-radius: 8px;
+    }
+
+    .intro-heading {
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 0.8s ease-out 0.8s forwards;
+    }
+
+    .intro-title {
+      font-family: 'NTR', sans-serif;
+      font-size: 64px;
+      color: var(--lightest-slate);
+      line-height: 1.1;
+    }
+
+    .intro-name {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .intro-cursor {
+      color: var(--accent);
+      font-weight: 300;
+      display: inline-block;
+      animation: blink 1s step-end infinite;
+      margin-left: 2px;
+    }
+
+    @keyframes blink {
+      from, to { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .intro-subtitle {
+      font-family: 'NTR', sans-serif;
+      font-size: 20px;
+      color: var(--slate);
+      margin-top: 8px;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .text-block {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease-out 1.4s forwards;
+    }
+
+    .construction-msg {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--slate);
+      letter-spacing: 0.5px;
+    }
+
+    .construction-msg .highlight {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 4px 0;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--light-slate);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      padding: 10px 20px;
+      border: 1px solid var(--slate);
+      border-radius: 4px;
+      transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+      letter-spacing: 0.3px;
+    }
+
+    .social-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background-color: var(--accent-tint);
+      transform: translateY(-3px);
+    }
+
+    .social-links a svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    @media (max-width: 600px) {
+      .container { gap: 20px; padding: 16px; }
+      .intro-title { font-size: 42px; }
+      .intro-subtitle { font-size: 16px; }
+      .construction-msg { font-size: 15px; }
+      .social-links { gap: 12px; }
+      .social-links a { font-size: 13px; padding: 8px 16px; gap: 6px; }
+      .social-links a svg { width: 16px; height: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <canvas id="portrait"></canvas>
+
+    <div class="intro-heading">
+      <div class="intro-title">Hi, it's <span class="intro-name">Jason</span><span class="intro-cursor">|</span></div>
+      <div class="intro-subtitle">I'm a site reliability engineer, open to new opportunities as of now!</div>
+    </div>
+
+    <div class="text-block">
+      <p class="construction-msg">
+        This site is currently <span class="highlight">under construction</span>
+      </p>
+      <div class="divider"></div>
+      <div class="social-links">
+        <a href="https://linkedin.com/in/jasonjacinth" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/jasonjacinth" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('portrait');
+      const ctx = canvas.getContext('2d');
+      const chars = ' .:-=+*#%@'.split('');
+
+      const mouse = { x: -1000, y: -1000, active: false };
+      const mouseTarget = { x: -1000, y: -1000 };
+      let particles = [];
+      let startTime = null;
+      let animationId = null;
+
+      function getCanvasSize() {
+        const w = window.innerWidth;
+        if (w <= 480) return Math.min(220, w - 40);
+        if (w <= 768) return Math.min(300, w - 60);
+        return 400;
+      }
+
+      let size = getCanvasSize();
+
+      function setupCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        canvas.style.width = size + 'px';
+        canvas.style.height = size + 'px';
+        ctx.scale(dpr, dpr);
+      }
+
+      function processImage(img) {
+        const offscreen = document.createElement('canvas');
+        const offCtx = offscreen.getContext('2d');
+        offscreen.width = size;
+        offscreen.height = size;
+
+        const scale = 0.85;
+        const imgAspect = img.width / img.height;
+        let drawHeight = size * scale;
+        let drawWidth = drawHeight * imgAspect;
+
+        if (drawWidth > size * scale) {
+          drawWidth = size * scale;
+          drawHeight = drawWidth / imgAspect;
+        }
+
+        const offsetX = (size - drawWidth) / 2;
+        const offsetY = (size - drawHeight) / 2;
+
+        offCtx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+        const imageData = offCtx.getImageData(0, 0, size, size);
+        const pixels = imageData.data;
+
+        const isMobile = size <= 280;
+        const fontSize = isMobile ? 5 : 7;
+        const colGap = fontSize * 0.7;
+        const rowGap = fontSize * 1.1;
+
+        particles = [];
+
+        for (let y = 0; y < size; y += rowGap) {
+          for (let x = 0; x < size; x += colGap) {
+            const i = (Math.floor(y) * size + Math.floor(x)) * 4;
+            const a = pixels[i + 3];
+
+            if (a > 128) {
+              const r = pixels[i];
+              const g = pixels[i + 1];
+              const b = pixels[i + 2];
+              const brightness = (r + g + b) / (3 * 255);
+              const charIndex = Math.floor(brightness * (chars.length - 1));
+
+              particles.push({
+                x: x + (Math.random() - 0.5) * 400,
+                y: y + (Math.random() - 0.5) * 400,
+                targetX: x,
+                targetY: y,
+                vx: 0,
+                vy: 0,
+                char: chars[charIndex],
+                fontSize: fontSize,
+                baseAlpha: 0.4 + brightness * 0.6,
+                currentAlpha: 0,
+                delay: Math.random() * 0.4,
+                shimmer: Math.random() * Math.PI * 2,
+              });
+            }
+          }
+        }
+
+        startTime = performance.now();
+      }
+
+      function draw() {
+        animationId = requestAnimationFrame(draw);
+        ctx.clearRect(0, 0, size, size);
+
+        if (!particles.length || startTime === null) return;
+
+        const elapsed = (performance.now() - startTime) / 1000;
+
+        mouse.x += (mouseTarget.x - mouse.x) * 0.15;
+        mouse.y += (mouseTarget.y - mouse.y) * 0.15;
+
+        const isMobile = size <= 280;
+        const fontSize = isMobile ? 5 : 7;
+        ctx.font = fontSize + 'px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const particleTime = elapsed - p.delay;
+          if (particleTime < 0) continue;
+
+          const fadeProgress = Math.min(particleTime / 1.5, 1);
+          const easedFade = 1 - Math.pow(1 - fadeProgress, 2);
+
+          const isActive = mouse.active || particleTime < 3.0;
+          const shimmerVal = isActive ? Math.sin(elapsed * 2 + p.shimmer) * 0.1 : 0;
+          p.currentAlpha = Math.max(0, p.baseAlpha * easedFade + shimmerVal);
+
+          const moveProgress = Math.min(particleTime / 2.5, 1);
+          const easedMove = 1 - Math.pow(1 - moveProgress, 3);
+
+          if (mouse.active) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const maxDist = size * 0.2;
+
+            if (dist < maxDist && dist > 0) {
+              const force = (1 - dist / maxDist) * 4;
+              p.vx += (dx / dist) * force;
+              p.vy += (dy / dist) * force;
+            }
+          }
+
+          const dx = p.targetX - p.x;
+          const dy = p.targetY - p.y;
+          const pullStrength = 0.01 + easedMove * 0.08;
+          p.vx += dx * pullStrength;
+          p.vy += dy * pullStrength;
+
+          if (isActive) {
+            const breathX = Math.sin(elapsed * 0.5 + p.targetY * 0.1) * 0.15;
+            const breathY = Math.cos(elapsed * 0.5 + p.targetX * 0.1) * 0.15;
+            p.vx += breathX;
+            p.vy += breathY;
+            p.vx *= 0.92;
+            p.vy *= 0.92;
+          } else {
+            p.vx *= 0.85;
+            p.vy *= 0.85;
+
+            if (particleTime > 4.0 && Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) {
+              p.x = p.targetX;
+              p.y = p.targetY;
+              p.vx = 0;
+              p.vy = 0;
+            }
+          }
+
+          p.x += p.vx;
+          p.y += p.vy;
+
+          ctx.fillStyle = 'rgba(100, 255, 218, ' + p.currentAlpha + ')';
+          ctx.fillText(p.char, p.x, p.y);
+        }
+      }
+
+      function loadAndStart() {
+        setupCanvas();
+        const img = new Image();
+        img.crossOrigin = 'Anonymous';
+        img.src = 'resources/portfolio-picture.png';
+        img.onload = function () {
+          processImage(img);
+          if (animationId) cancelAnimationFrame(animationId);
+          draw();
+        };
+      }
+
+      canvas.addEventListener('mousemove', function (e) {
+        const rect = canvas.getBoundingClientRect();
+        mouseTarget.x = e.clientX - rect.left;
+        mouseTarget.y = e.clientY - rect.top;
+        mouse.active = true;
+      });
+
+      canvas.addEventListener('mouseleave', function () {
+        mouse.active = false;
+        mouseTarget.x = -1000;
+        mouseTarget.y = -1000;
+      });
+
+      canvas.addEventListener('touchmove', function (e) {
+        const rect = canvas.getBoundingClientRect();
+        const touch = e.touches[0];
+        mouseTarget.x = touch.clientX - rect.left;
+        mouseTarget.y = touch.clientY - rect.top;
+        mouse.active = true;
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+
+      canvas.addEventListener('touchend', function () {
+        mouse.active = false;
+        mouseTarget.x = -1000;
+        mouseTarget.y = -1000;
+      });
+
+      let resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          const newSize = getCanvasSize();
+          if (newSize !== size) {
+            size = newSize;
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            loadAndStart();
+          }
+        }, 200);
+      });
+
+      loadAndStart();
+    })();
+  </script>
+</body>
+</html>
